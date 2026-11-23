@@ -1,0 +1,1 @@
+import{u as t}from"./useLabourLabInvestigationsPrefill-CnNGlD0w.js";import{f as n}from"../index-exDjmMl-.js";const e=()=>{const{labInvestigationsFormSection:o}=t();return{labourLabInvestigationsFormSection:n(()=>o.value)}};export{e as u};
