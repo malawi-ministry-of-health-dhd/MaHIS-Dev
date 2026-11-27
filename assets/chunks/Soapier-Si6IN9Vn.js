@@ -1,0 +1,1 @@
+import e from"./Soapier-CXUFVjvn.js";import{H as o,f as r,o as t}from"../index-CEqkKNzR.js";const m=o({__name:"Soapier",setup(p){return(a,n)=>(t(),r(e,{"completion-route":"/patient-profile"}))}});export{m as default};
