@@ -1,1 +1,0 @@
-import{useDemographicsStore as n}from"./DemographicStore-C843rDRJ.js";import{E as r}from"../index-BZBApBPI.js";const s=t=>`${t?.ID||t?.patientID||""}`.trim(),p=t=>{const e=n();r(()=>s(e.patient),(o,i)=>{o!==i&&t()})};export{p as u};
