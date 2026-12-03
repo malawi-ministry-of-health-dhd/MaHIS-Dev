@@ -1,1 +1,0 @@
-import{toastWarning as e}from"./toasts-k8qSIZfj.js";import{l as t,a as l,b as n,i as s}from"./controlled_medicine_service-CIGElsKE.js";import{S as a}from"../index-CD7s1gnF.js";const m=()=>(a(()=>{t()}),{allowDrug:r=>{const o=l({...r,controlled:s(r)},n());return o?(e(o.message,8e3),o.allowed):!0}});export{m as u};
