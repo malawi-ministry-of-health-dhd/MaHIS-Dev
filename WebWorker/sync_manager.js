@@ -253,18 +253,90 @@ const SyncManager = {
         const remoteLiveDatabases = this.getRemoteLiveChangeDatabases();
         if (remoteLiveDatabases.length === 0) return;
 
-        console.log(`[SYNC] Opening persistent remote change feeds for: ${remoteLiveDatabases.join(", ")}`);
         LiveSyncManager.stopMultiplexedRemoteWatch();
 
         // Use the original per-database live feeds. Each feed holds one CouchDB
         // long-poll socket and only wakes when that database changes (or when its
         // heartbeat/timeout reconnects), avoiding continuous short polling.
-        remoteLiveDatabases.forEach((dbName) => {
-            LiveSyncManager.listenToRemoteChanges(dbName, remoteBaseUrl, options, {
-                selector: this.getLocationChangeSelector(dbName),
-                refreshStats: false,
+        const openFeeds = () => {
+            console.log(`[SYNC] Opening persistent remote change feeds for: ${remoteLiveDatabases.join(", ")}`);
+            remoteLiveDatabases.forEach((dbName) => {
+                LiveSyncManager.listenToRemoteChanges(dbName, remoteBaseUrl, options, {
+                    selector: this.getLocationChangeSelector(dbName),
+                    refreshStats: false,
+                });
             });
-        });
+        };
+        this.runAsRemoteFeedLeader(remoteBaseUrl, remoteLiveDatabases, openFeeds);
+    },
+
+    // Chrome allows 6 connections per host for the WHOLE browser profile, shared
+    // by every tab and worker. With every tab's worker holding its own feeds
+    // (4 in LAN mode), a second MaHIS tab filled the pool and every other
+    // CouchDB request (concept lookups, saves, visit history) queued forever.
+    // So one worker per browser holds the feeds (Web Locks) and rebroadcasts
+    // each change on a BroadcastChannel; the other tabs relay it to their page.
+    // When the holding tab closes, the browser frees the lock and the next tab
+    // takes over. Without these APIs, every tab opens its own feeds as before.
+    remoteFeedLeadership: { key: null, dbNames: [], openFeeds: null, channel: null, isLeader: false, abort: null, release: null },
+
+    runAsRemoteFeedLeader(remoteBaseUrl, dbNames, openFeeds) {
+        const locks = self.navigator?.locks;
+        const Channel = self.BroadcastChannel;
+        if (typeof locks?.request !== "function" || typeof Channel !== "function") {
+            openFeeds();
+            return;
+        }
+
+        const state = this.remoteFeedLeadership;
+        const key = `mahis-remote-change-feeds|${remoteBaseUrl}|${JSON.stringify(dbNames.map((dbName) => [dbName, this.getLocationChangeSelector(dbName)]))}`;
+
+        if (state.key === key) {
+            // Repeat call (worker init and syncAll both get here): reopen if we
+            // hold the feeds, otherwise keep waiting on the one pending request.
+            state.openFeeds = openFeeds;
+            if (state.isLeader) openFeeds();
+            return;
+        }
+
+        // First call, or the server/location changed: give up the old role.
+        state.abort?.abort();
+        state.release?.();
+        if (state.isLeader) state.dbNames.forEach((dbName) => LiveSyncManager.stopLiveSync(dbName, false));
+        state.channel?.close();
+        LiveSyncManager.remoteChangeChannel = null;
+
+        const channel = new Channel(key);
+        const abort = typeof AbortController !== "undefined" ? new AbortController() : null;
+        Object.assign(state, { key, dbNames, openFeeds, channel, isLeader: false, abort, release: null });
+
+        channel.onmessage = (event) => {
+            if (state.channel !== channel || state.isLeader || event?.data?.type !== "syncChange") return;
+            self.postMessage(event.data);
+        };
+
+        console.log("[SYNC] Requesting the shared remote change feeds (one tab per browser holds them)");
+        locks
+            .request(key, abort ? { signal: abort.signal } : {}, () =>
+                new Promise((release) => {
+                    if (state.channel !== channel) return release();
+                    state.isLeader = true;
+                    state.release = () => {
+                        state.isLeader = false;
+                        state.release = null;
+                        if (LiveSyncManager.remoteChangeChannel === channel) LiveSyncManager.remoteChangeChannel = null;
+                        release();
+                    };
+                    LiveSyncManager.remoteChangeChannel = channel;
+                    console.log("[SYNC] This tab now holds the shared remote change feeds");
+                    state.openFeeds();
+                })
+            )
+            .catch((error) => {
+                if (error?.name === "AbortError") return;
+                console.warn("[SYNC] Could not coordinate remote change feeds across tabs; opening them here:", error?.message || error);
+                if (state.channel === channel) state.openFeeds();
+            });
     },
 
     watchDirectPatientRecordChanges(remoteBaseUrl, options = {}) {

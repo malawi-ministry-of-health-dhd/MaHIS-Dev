@@ -4,6 +4,9 @@
 const LiveSyncManager = {
     syncHandlers: {},
     remoteChangeWatchers: {},
+    // Set by SyncManager.runAsRemoteFeedLeader while this tab holds the shared
+    // remote change feeds; every change is rebroadcast to the other tabs on it.
+    remoteChangeChannel: null,
 
     stopRemoteChangeWatcher(dbName) {
         const state = this.remoteChangeWatchers[dbName];
@@ -414,7 +417,7 @@ const LiveSyncManager = {
                     if (listenerOptions.refreshStats !== false) {
                         await DatabaseManager.getStats(remoteUrl, options, dbName);
                     }
-                    self.postMessage({
+                    const message = {
                         type: "syncChange",
                         dbName: dbName,
                         info: {
@@ -426,7 +429,13 @@ const LiveSyncManager = {
                             },
                         },
                         timestamp: new Date().toISOString(),
-                    });
+                    };
+                    self.postMessage(message);
+                    try {
+                        this.remoteChangeChannel?.postMessage(message);
+                    } catch (error) {
+                        console.warn(`[REMOTE-CHANGE] ${dbName}: could not relay change to other tabs:`, error?.message || error);
+                    }
                 })
                 .on("error", (error) => {
                     if (state.handler === handler) state.handler = null;
