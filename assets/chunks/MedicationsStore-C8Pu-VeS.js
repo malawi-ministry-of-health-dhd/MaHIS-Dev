@@ -1,1 +1,0 @@
-import{s as e}from"../index-D8m0c2aS.js";const s=e("medicationsStore",{state:()=>({medications:[],current_patient:{}}),actions:{setMedications(t){this.medications=t},setCurrentPatient(t){this.current_patient=t}},persist:!0});export{s as u};

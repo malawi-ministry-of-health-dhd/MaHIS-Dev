@@ -1,0 +1,1 @@
+import{_ as a}from"../index-vW3In21S.js";const r=async t=>{const[{MemisService:e},{clearMemisAuthBackup:o}]=await Promise.all([a(()=>import("./memisServices-DpQFjdw8.js"),[]),a(()=>import("./memisAuthStorage-Dnc1Pkpm.js"),[])]);await e.clearLocalData(),o(),localStorage.setItem("apiKey",""),await t("/login")};export{r as l};
