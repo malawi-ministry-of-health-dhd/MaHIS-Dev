@@ -1,0 +1,1 @@
+import{StagesService as i}from"./stages_service-CZ2TTXIv.js";import{createOfflineVisit as s}from"./visits_service-Ct_dJnqS.js";const o=async(t,e={})=>{switch(t){case"visits":return s(e);case"stages":return i.addPatientToStageOffline(e)}};export{o as postOfflineJson};
