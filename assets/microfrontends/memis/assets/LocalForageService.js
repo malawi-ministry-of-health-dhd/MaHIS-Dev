@@ -2832,23 +2832,23 @@ function requireLocalforage () {
 var localforageExports = requireLocalforage();
 const localforage = /*@__PURE__*/getDefaultExportFromCjs(localforageExports);
 
-// import localforage from "localforage";
-
-
 class LocalForageServiceInstance {
   constructor(defaultStore = "memis") {
     this.defaultStore = defaultStore;
     this.stores = new Map();
-    this.initializations = new Map();
   }
 
+  /**
+   * Get or create a LocalForage store by name.
+   * Ensures a single instance per store.
+   */
   getStore(storeName = this.defaultStore) {
     if (!this.stores.has(storeName)) {
       const store = localforage.createInstance({
-        name: `memiscache_${storeName}`,
-        storeName: "keyvaluepairs",
+        name: "memiscache",
+        storeName,
         version: 1,
-        description: `Local cache for MEMIS: ${storeName}`,
+        description: "Local CacheStorage for memis",
         driver: [
           localforage.INDEXEDDB,
           localforage.LOCALSTORAGE,
@@ -2857,62 +2857,37 @@ class LocalForageServiceInstance {
 
       this.stores.set(storeName, store);
 
-      const initialization = store.ready()
-        .then(() => {
+      // Optional but very useful in production
+      store.ready().then(() => {
+        store.driver().then(d =>
           console.info(
-            `[LocalForage] "${storeName}" initialized:`,
-            store.driver()
-          );
-          return store;
-        })
-        .catch(error => {
-          this.stores.delete(storeName);
-          this.initializations.delete(storeName);
-          throw error;
-        });
-
-      this.initializations.set(storeName, initialization);
+            `[LocalForage] Store "${storeName}" using driver:`,
+            d
+          )
+        );
+      }).catch(err => {
+        // console.log(`[LocalForage] Store "${storeName}" failed to initialize`, err);
+        return err
+      });
     }
 
     return this.stores.get(storeName);
   }
 
-  async getInitializedStore(storeName) {
-    this.getStore(storeName);
-
-    return this.initializations.get(storeName);
-  }
-
   async setItem(key, value, storeName) {
-    const store = await this.getInitializedStore(
-      storeName || this.defaultStore
-    );
-
-    return store.setItem(key, value);
+    return this.getStore(storeName).setItem(key, value);
   }
 
   async getItem(key, storeName) {
-    const store = await this.getInitializedStore(
-      storeName || this.defaultStore
-    );
-
-    return store.getItem(key);
+    return this.getStore(storeName).getItem(key);
   }
 
   async removeItem(key, storeName) {
-    const store = await this.getInitializedStore(
-      storeName || this.defaultStore
-    );
-
-    return store.removeItem(key);
+    return this.getStore(storeName).removeItem(key);
   }
 
   async clearStorage(storeName) {
-    const store = await this.getInitializedStore(
-      storeName || this.defaultStore
-    );
-
-    return store.clear();
+    return this.getStore(storeName).clear();
   }
 }
 

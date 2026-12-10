@@ -1,7 +1,7 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/LocalForageService.js","assets/_commonjsHelpers.js","assets/index3.js","assets/index.es.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/index3.js","assets/LocalForageService.js","assets/_commonjsHelpers.js","assets/index.es.js"])))=>i.map(i=>d[i]);
 import { importShared } from './__federation_fn_import.js';
-import { u as useLocation, f as useNavigate, i as icons, j as jsxRuntimeExports, I as IonMenuToggle, g as IonItem, h as IonIcon, k as IonLabel, _ as __vitePreload, l as IonRefresher, m as IonRefresherContent, n as isPlatform, M as MEMISContext, S as SuspenseLoader, o as IonMenu, p as IonHeader, q as IonToolbar, t as IonTitle, L as Link$1, v as IonContent, w as IonList, x as home, y as IonAccordionGroup, z as IonAccordion, A as albumsOutline, e as setActiveProgramCookie, C as IonButtons, E as IonMenuButton, F as IonButton, G as mailOutline, H as notificationsOutline, J as IonBadge, K as personCircleOutline, N as reloadCircle, Q as logOutOutline, R as showToast, V as Outlet, W as closeOutline, X as chevronDownOutline, Y as searchOutline, Z as IonSpinner, $ as checkmarkOutline, a0 as closeCircle, a1 as IonGrid, a2 as IonRow, a3 as IonCol, a4 as chevronUpOutline, a5 as IonInput, a6 as IonRadioGroup, a7 as IonRadio, O as ORGANISATION_UNITS_DESCENDANTS, a8 as IonCard, a9 as IonCardContent, aa as warningOutline, ab as constructOutline, ac as arrowForward, ad as chevronForwardOutline, ae as IonPage, af as metadataInit, r as renderListByUserRole, ag as hardwareChipOutline, ah as settingsOutline, ai as addOutline, aj as y$3, s as sendNotification, ak as close, d as documentText, al as imageOutline, am as document$1, an as IonText, ao as alertCircleOutline, ap as arrowBackCircleOutline, aq as chevronBackOutline, ar as saveOutline, as as IonLoading, at as IonCheckbox, au as IonPopover, av as IonDatetime, aw as IonTextarea, ax as IonCardHeader, ay as IonCardTitle, az as useSearchParams, aA as createOutline, aB as ellipsisVertical, aC as arrowUp, aD as arrowDown, aE as removeOutline, aF as IonSearchbar, aG as filterOutline, aH as qrCodeOutline, aI as IonModal, aJ as IonSelect, aK as IonSelectOption, aL as api, aM as businessOutline, aN as getAllOptionSetsFromCache, aO as calendarOutline, aP as locationOutline, aQ as personOutline, aR as timeOutline, aS as usePermissions, aT as removeCircleOutline, aU as addCircleOutline, aV as useDataStore, aW as IonInputPasswordToggle, aX as checkmarkDoneOutline, aY as IonBreadcrumbs, aZ as IonBreadcrumb, a_ as chevronForward, a$ as useParams, b0 as IonAvatar, b1 as IonActionSheet, P as PROGRAMS_FIELDS, b2 as IonFooter, b3 as downloadOutline, b4 as eyeOutline, b5 as printOutline, b6 as IonCardSubtitle, b7 as PROGRAM_STAGES_FIELDS, b8 as informationCircleOutline, b9 as homeOutline, ba as arrowBackOutline, bb as trash, bc as IonAlert, bd as addCircle, be as refresh, bf as orgUnitGroupsInit, bg as useIonToast, bh as IonToggle, bi as IonTabs, bj as IonTabBar, bk as IonTabButton, bl as settings, bm as lockClosed, bn as documentLock, bo as business, bp as informationCircle, bq as barChart, br as IonTab, bs as checkmarkCircleOutline, bt as checkmarkCircle, bu as chatbubbleOutline, bv as analyticsOutline, bw as lockClosedOutline, bx as refreshOutline, by as peopleOutline, bz as add$2, bA as IonToast, bB as archiveOutline, bC as closeCircleOutline, bD as IonBackButton, bE as documentTextOutline, bF as layersOutline, bG as Routes, bH as Route, bI as Navigate } from './breadCrumb.js';
-import { d as dataStore, c as clearMemisStorage, q as qrConfigService } from './index3.js';
+import { u as useLocation, g as useNavigate, i as icons, j as jsxRuntimeExports, I as IonMenuToggle, h as IonItem, k as IonIcon, l as IonLabel, _ as __vitePreload, m as IonRefresher, n as IonRefresherContent, o as isPlatform, M as MEMISContext, S as SuspenseLoader, p as IonMenu, q as IonHeader, t as IonToolbar, v as IonTitle, L as Link$1, w as IonContent, x as IonList, y as home, z as IonAccordionGroup, A as IonAccordion, C as albumsOutline, e as setActiveProgramCookie, E as IonButtons, F as IonMenuButton, G as IonButton, H as mailOutline, J as notificationsOutline, K as IonBadge, N as personCircleOutline, Q as reloadCircle, R as logOutOutline, V as showToast, W as Outlet, f as clearMemisStorage, X as closeOutline, Y as chevronDownOutline, Z as searchOutline, $ as IonSpinner, a0 as checkmarkOutline, a1 as closeCircle, a2 as IonGrid, a3 as IonRow, a4 as IonCol, a5 as chevronUpOutline, a6 as IonInput, a7 as IonRadioGroup, a8 as IonRadio, O as ORGANISATION_UNITS_DESCENDANTS, a9 as IonCard, aa as IonCardContent, ab as warningOutline, ac as constructOutline, ad as arrowForward, ae as chevronForwardOutline, af as IonPage, ag as metadataInit, r as renderListByUserRole, ah as hardwareChipOutline, ai as settingsOutline, aj as addOutline, ak as y$3, s as sendNotification, al as close, d as documentText, am as imageOutline, an as document$1, ao as IonText, ap as alertCircleOutline, aq as arrowBackCircleOutline, ar as chevronBackOutline, as as saveOutline, at as IonLoading, au as IonCheckbox, av as IonPopover, aw as IonDatetime, ax as IonTextarea, ay as IonCardHeader, az as IonCardTitle, aA as useSearchParams, aB as createOutline, aC as ellipsisVertical, aD as arrowUp, aE as arrowDown, aF as removeOutline, aG as IonSearchbar, aH as filterOutline, aI as qrCodeOutline, aJ as IonModal, aK as IonSelect, aL as IonSelectOption, aM as api, aN as businessOutline, aO as getAllOptionSetsFromCache, aP as calendarOutline, aQ as locationOutline, aR as personOutline, aS as timeOutline, aT as usePermissions, aU as removeCircleOutline, aV as addCircleOutline, aW as useDataStore, aX as IonInputPasswordToggle, aY as checkmarkDoneOutline, aZ as IonBreadcrumbs, a_ as IonBreadcrumb, a$ as chevronForward, b0 as useParams, b1 as IonAvatar, b2 as IonActionSheet, P as PROGRAMS_FIELDS, b3 as IonFooter, b4 as downloadOutline, b5 as eyeOutline, b6 as printOutline, b7 as IonCardSubtitle, b8 as PROGRAM_STAGES_FIELDS, b9 as informationCircleOutline, ba as homeOutline, bb as arrowBackOutline, bc as trash, bd as IonAlert, be as addCircle, bf as refresh, bg as orgUnitGroupsInit, bh as useIonToast, bi as IonToggle, bj as IonTabs, bk as IonTabBar, bl as IonTabButton, bm as settings, bn as lockClosed, bo as documentLock, bp as business, bq as informationCircle, br as barChart, bs as IonTab, bt as checkmarkCircleOutline, bu as checkmarkCircle, bv as chatbubbleOutline, bw as analyticsOutline, bx as lockClosedOutline, by as refreshOutline, bz as peopleOutline, bA as add$2, bB as IonToast, bC as archiveOutline, bD as closeCircleOutline, bE as IonBackButton, bF as documentTextOutline, bG as layersOutline, bH as Routes, bI as Route, bJ as Navigate } from './breadCrumb.js';
+import dataStore, { qrConfigService } from './index3.js';
 import { c as commonjsRequire, L as LocalForageService } from './LocalForageService.js';
 import { a as getAugmentedNamespace, c as commonjsGlobal, g as getDefaultExportFromCjs$1 } from './_commonjsHelpers.js';
 
@@ -8569,7 +8569,6 @@ const MainLayout = ({ menuItems, children }) => {
   }, []);
   async function logoutAndBroadcast() {
     try {
-      await dataStore.logout();
       await clearMemisStorage();
     } catch (e) {
       console.log(e);
@@ -21212,7 +21211,7 @@ const Dashboard = () => {
       }
       let data = null;
       const loggedInUser = await LocalForageService.getItem("userRes", "user");
-      const useAllocated = loggedInUser?.userRoles?.some(
+      const useAllocated = loggedInUser.userRoles?.some(
         (role) => role?.id === "Ec6TZ5N1QeF"
       );
       if (brand) {
@@ -23150,10 +23149,6 @@ const {useMemo: useMemo$U} = await importShared('react');
  * Shape: [{ id, name, fields:[dataElement|trackedEntityAttribute] }]
  */
 function useSections({ programObj, stageObj, programKey, selectedStageId }) {
-    // console.log("------------------------------------");
-    // console.log({ programObj, stageObj, programKey, selectedStageId });
-    // console.log("------------------------------------");
-
     return useMemo$U(() => {
         const mapSectionId = (section) => {
             const sectionName = (section.name || section.formName || "").toLowerCase();
@@ -23238,7 +23233,6 @@ function useSectionsList({
   formData,
 }) {
   const [sectionAccessMap, setSectionAccessMap] = useState$1w(null);
-
 
   // 🔹 1. Load section access asynchronously
   useEffect$1x(() => {
@@ -31686,10 +31680,11 @@ const getUsers$5 = async ({ targetOrgUnitId, userRoleId, mode }) => {
 };
 
 const reportCreationNotification = async (config, options) => {
+  console.log({config, options});
   try {
     
     const loggedInUser = await LocalForageService.getItem("userRes", "user");
-    const userRole = loggedInUser?.userRoles?.find(us => us?.id === config?.userAtLowerLevel?.id);
+    const userRole = loggedInUser?.userRoles.find(us => us?.id === config?.userAtLowerLevel?.id);
     let users = [];
     for (let index = 0; index < config?.userRoles.length; index++) {
       const element = config?.userRoles[index];
@@ -33110,6 +33105,113 @@ const CreateDataItemsController = {
   programWithRegistrationEvent,
 };
 
+const takeFirstTwoLetters = (value) => {
+  const letters = String(value || "")
+    .toUpperCase()
+    .replace(/[^A-Z]/g, "");
+  return letters.slice(0, 2);
+};
+
+const randomSixDigits = () => String(Math.floor(Math.random() * 1000000)).padStart(6, "0");
+
+const buildPamValue = (prefix) => `${randomSixDigits()}`;
+
+const pickFromPamConfig = (store, programId) => {
+  const config =
+    store?.pamAssetNumberConfig ||
+    store?.pamAssetNumber ||
+    store?.pamAssetNumberConfiguration ||
+    store?.equipmentPamAssetNumber ||
+    null;
+
+  if (!config) return "";
+  if (typeof config?.attributeId === "string") return config.attributeId;
+  if (Array.isArray(config?.configurations)) {
+    const byProgram = config.configurations.find(
+      (c) => c?.programId === programId && c?.attributeId
+    );
+    if (byProgram?.attributeId) return byProgram.attributeId;
+  }
+  return "";
+};
+
+const findPamAttributeIdByName = (programMeta) => {
+  const attrs = programMeta?.data?.programTrackedEntityAttributes || [];
+  const hit = attrs.find((ptea) => {
+    const tea = ptea?.trackedEntityAttribute || {};
+    const hay = String(
+      tea?.name || tea?.displayName || tea?.formName || tea?.code || ""
+    )
+      .trim()
+      .toLowerCase();
+    return hay === "pam asset number";
+  });
+  return hit?.trackedEntityAttribute?.id || "";
+};
+
+const resolvePamAssetAttributeId = async (programId) => {
+  if (!programId) return "";
+  try {
+    const store = await LocalForageService.getItem("dataStore", "dataStore");
+    const fromConfig = pickFromPamConfig(store, programId);
+    if (fromConfig) return fromConfig;
+  } catch (_) {}
+
+  try {
+    const programMeta = await dataStore.get(
+      `programs/${programId}?fields=programTrackedEntityAttributes[trackedEntityAttribute[id,name,displayName,formName,code]]`
+    );
+    return findPamAttributeIdByName(programMeta);
+  } catch (_) {
+    return "";
+  }
+};
+
+const existsPamValue = async ({ programId, pamAttributeId, pamValue }) => {
+  const params = new URLSearchParams({
+    program: programId,
+    page: "1",
+    pageSize: "1",
+    fields: "trackedEntity",
+  });
+  params.append("filter", `${pamAttributeId}:eq:${pamValue}`);
+  const res = await dataStore.get(`tracker/trackedEntities?${params.toString()}`);
+  const list = res?.data?.trackedEntities || [];
+  return list.length > 0;
+};
+
+const generateUniquePamAssetNumber = async ({
+  programId,
+  codeSeed,
+  pamAttributeId,
+  maxAttempts = 30,
+  usedValues = new Set(),
+}) => {
+  takeFirstTwoLetters(codeSeed);
+  // if (prefix.length < 2) {
+  //   throw new Error("PAM_PREFIX_MISSING");
+  // }
+
+  const resolvedPamAttributeId =
+    String(pamAttributeId || "").trim() || (await resolvePamAssetAttributeId(programId));
+  if (!resolvedPamAttributeId) {
+    throw new Error("PAM_ATTRIBUTE_MISSING");
+  }
+
+  for (let i = 0; i < maxAttempts; i += 1) {
+    const candidate = buildPamValue();
+    if (usedValues.has(candidate)) continue;
+    const exists = await existsPamValue({
+      programId,
+      pamAttributeId: resolvedPamAttributeId,
+      pamValue: candidate,
+    });
+    if (!exists) return candidate;
+  }
+
+  throw new Error("PAM_GENERATION_EXHAUSTED");
+};
+
 const React$X = await importShared('react');
 const {useContext: useContext$I,useEffect: useEffect$1e,useMemo: useMemo$K,useState: useState$1g} = React$X;
 const A$9 = (x) => Array.isArray(x) ? x : [];
@@ -33411,6 +33513,42 @@ ${lines.join("\n")}`,
         );
         return cleanedItem;
       });
+      const pamAttributeId = await resolvePamAssetAttributeId(program?.id);
+      if (pamAttributeId) {
+        const orgUnitId = user?.organisationUnits?.[0]?.id || null;
+        let codeSeed = "";
+        if (orgUnitId) {
+          try {
+            const { default: dataStore } = await __vitePreload(async () => { const { default: dataStore } = await import('./index3.js');return { default: dataStore }},true              ?__vite__mapDeps([0,1,2]):void 0);
+            const ouRes = await dataStore.get(
+              `organisationUnits/${orgUnitId}?fields=id,code`
+            );
+            codeSeed = String(ouRes?.data?.code || "").trim();
+          } catch (_) {
+          }
+        }
+        const usedInBatch = /* @__PURE__ */ new Set();
+        for (const item of cleanedPayload) {
+          if (item[pamAttributeId]) continue;
+          try {
+            const pamValue = await generateUniquePamAssetNumber({
+              programId: program?.id,
+              codeSeed,
+              pamAttributeId,
+              usedValues: usedInBatch
+            });
+            item[pamAttributeId] = pamValue;
+            usedInBatch.add(pamValue);
+          } catch (_) {
+            showToast(
+              "Failed to generate PAM Asset Number. Ensure facility code is available.",
+              "error"
+            );
+            setLoading(false);
+            return;
+          }
+        }
+      }
       const fileAttributes = program?.programTrackedEntityAttributes?.map((a) => a?.trackedEntityAttribute)?.filter(
         (tea) => ["IMAGE", "FILE_RESOURCE"].includes(
           (tea?.valueType || "").toUpperCase()
@@ -33997,7 +34135,7 @@ const isDeregistrationStage = (stageId, stageName) => {
 const calculateDeregistrationAutofill = async (teiAttributes, isolationDate = null, currentUser = null) => {
     const autofillValues = [];
 
-    const LocalForageServiceInstance = (await __vitePreload(async () => { const {default: __vite_default__} = await import('./LocalForageService.js').then(n => n.a);return { default: __vite_default__ }},true              ?__vite__mapDeps([0,1]):void 0)).default;
+    const LocalForageServiceInstance = (await __vitePreload(async () => { const {default: __vite_default__} = await import('./LocalForageService.js').then(n => n.a);return { default: __vite_default__ }},true              ?__vite__mapDeps([1,2]):void 0)).default;
 
     let fieldLockingConfig = null;
     try {
@@ -34132,11 +34270,13 @@ function useFacilityAutoFill(
     const loadAutoFillConfig = async () => {
       // Prevent duplicate calls
       if (hasLoadedRef.current && configCacheRef.current) {
+        console.log("Using cached auto-fill config");
         return;
       }
 
       try {
         setLoading(true);
+        console.log("Loading auto-fill config for program:", programId);
 
         // Fetch configuration from DataStore
         let config = await LocalForageService.getItem(
@@ -34180,6 +34320,7 @@ function useFacilityAutoFill(
         }
 
         if (!shouldApply) {
+          console.log("Auto-fill not applicable for this context");
           setAutoFilledOrgUnit(null);
           return;
         }
@@ -34209,16 +34350,20 @@ function useFacilityAutoFill(
         switch (programConfig.autoFillStrategy) {
           case "ROOT_ORG_UNIT":
             orgUnitId = getRootOrgUnit(user);
+            console.log("Using ROOT_ORG_UNIT strategy:", orgUnitId);
             break;
 
           case "USER_ORG_UNIT":
             orgUnitId = getUserPrimaryOrgUnit(userOrganisationUnits, user);
+            console.log("Using USER_ORG_UNIT strategy:", orgUnitId);
             break;
           case "OTHER":
             orgUnitId = getOtherOrgUnit(user, programConfig);
+            console.log("Using OTHER strategy:", orgUnitId);
             break;
           case "SPECIFIC_ORG_UNIT":
             orgUnitId = programConfig.specificOrgUnitId;
+            console.log("Using SPECIFIC_ORG_UNIT strategy:", orgUnitId);
             break;
 
           default:
@@ -34468,7 +34613,7 @@ const getUsers = async ({ targetOrgUnitId, userRoleId, mode }) => {
 const referralApprovalNotification = async (config, options) => {
   try {
     const loggedInUser = await LocalForageService.getItem("userRes", "user");
-    const userRole = loggedInUser?.userRoles?.find(us => us?.id === config?.userAtLowerLevel?.id);
+    const userRole = loggedInUser?.userRoles.find(us => us?.id === config?.userAtLowerLevel?.id);
     let users = [];
     for (let index = 0; index < config?.userRoles.length; index++) {
       const element = config?.userRoles[index];
@@ -34929,111 +35074,6 @@ const formatEquipmentName = (name) => {
         .split(" ")         // Split into words
         .map(word => word.charAt(0).toUpperCase() + word.slice(1)) // Capitalize each word
         .join(" ");         // Rejoin
-};
-
-const takeFirstTwoLetters = (value) => {
-  const letters = String(value || "")
-    .toUpperCase()
-    .replace(/[^A-Z]/g, "");
-  return letters.slice(0, 2);
-};
-
-const randomSixDigits = () => String(Math.floor(Math.random() * 1000000)).padStart(6, "0");
-
-const buildPamValue = (prefix) => `${randomSixDigits()}`;
-
-const pickFromPamConfig = (store, programId) => {
-  const config =
-    store?.pamAssetNumberConfig ||
-    store?.pamAssetNumber ||
-    store?.pamAssetNumberConfiguration ||
-    store?.equipmentPamAssetNumber ||
-    null;
-
-  if (!config) return "";
-  if (typeof config?.attributeId === "string") return config.attributeId;
-  if (Array.isArray(config?.configurations)) {
-    const byProgram = config.configurations.find(
-      (c) => c?.programId === programId && c?.attributeId
-    );
-    if (byProgram?.attributeId) return byProgram.attributeId;
-  }
-  return "";
-};
-
-const findPamAttributeIdByName = (programMeta) => {
-  const attrs = programMeta?.data?.programTrackedEntityAttributes || [];
-  const hit = attrs.find((ptea) => {
-    const tea = ptea?.trackedEntityAttribute || {};
-    const hay = String(
-      tea?.name || tea?.displayName || tea?.formName || tea?.code || ""
-    )
-      .trim()
-      .toLowerCase();
-    return hay === "pam asset number";
-  });
-  return hit?.trackedEntityAttribute?.id || "";
-};
-
-const resolvePamAssetAttributeId = async (programId) => {
-  if (!programId) return "";
-  try {
-    const store = await LocalForageService.getItem("dataStore", "dataStore");
-    const fromConfig = pickFromPamConfig(store, programId);
-    if (fromConfig) return fromConfig;
-  } catch (_) {}
-
-  try {
-    const programMeta = await dataStore.get(
-      `programs/${programId}?fields=programTrackedEntityAttributes[trackedEntityAttribute[id,name,displayName,formName,code]]`
-    );
-    return findPamAttributeIdByName(programMeta);
-  } catch (_) {
-    return "";
-  }
-};
-
-const existsPamValue = async ({ programId, pamAttributeId, pamValue }) => {
-  const params = new URLSearchParams({
-    program: programId,
-    page: "1",
-    pageSize: "1",
-    fields: "trackedEntity",
-  });
-  params.append("filter", `${pamAttributeId}:eq:${pamValue}`);
-  const res = await dataStore.get(`tracker/trackedEntities?${params.toString()}`);
-  const list = res?.data?.trackedEntities || [];
-  return list.length > 0;
-};
-
-const generateUniquePamAssetNumber = async ({
-  programId,
-  codeSeed,
-  pamAttributeId,
-  maxAttempts = 30,
-}) => {
-  takeFirstTwoLetters(codeSeed);
-  // if (prefix.length < 2) {
-  //   throw new Error("PAM_PREFIX_MISSING");
-  // }
-
-  const resolvedPamAttributeId =
-    String(pamAttributeId || "").trim() || (await resolvePamAssetAttributeId(programId));
-  if (!resolvedPamAttributeId) {
-    throw new Error("PAM_ATTRIBUTE_MISSING");
-  }
-
-  for (let i = 0; i < maxAttempts; i += 1) {
-    const candidate = buildPamValue();
-    const exists = await existsPamValue({
-      programId,
-      pamAttributeId: resolvedPamAttributeId,
-      pamValue: candidate,
-    });
-    if (!exists) return candidate;
-  }
-
-  throw new Error("PAM_GENERATION_EXHAUSTED");
 };
 
 /**
@@ -75448,8 +75488,8 @@ const Login = () => {
       }
       const result = await dataStore.switchUser(user);
       if (result?.status === 401) {
-        showToast("Invalid credentials", "error");
-        return { status: 401, message: "Invalid credentials" };
+        showToast("Invalid username or password", "success");
+        return { status: 401, message: "Invalid username or password" };
       }
       if (result?.status === 200) {
         const isSuperUser = result?.data?.userRoles?.find(
@@ -75635,7 +75675,7 @@ function DeregistrationStage({
   const [equipmentState, setEquipmentState] = useState$Y(null);
   const fetchEquipmentState = async () => {
     try {
-      const DataStore = (await __vitePreload(async () => { const {default: __vite_default__} = await import('./index3.js').then(n => n.i);return { default: __vite_default__ }},true              ?__vite__mapDeps([2,0,1]):void 0)).default;
+      const DataStore = (await __vitePreload(async () => { const {default: __vite_default__} = await import('./index3.js');return { default: __vite_default__ }},true              ?__vite__mapDeps([0,1,2]):void 0)).default;
       const teiData = await DataStore.get(`tracker/trackedEntities/${id}?program=${program}&fields=attributes[attribute,value]`);
       const stateAttribute = teiData.attributes?.find(
         (attr) => attr.attribute === DEREGISTRATION_CONFIG.EQUIPMENT_STATE_FIELD_ID
@@ -109169,7 +109209,7 @@ function(t){t.processWEBP=function(e,n,r,i){var a=new le(e),o=a.width,s=a.height
  * Licensed under the MIT License.
  * http://opensource.org/licenses/mit-license
  */
-function(t){var e=function(t){for(var e=t.length,n=new Uint8Array(e),r=0;r<e;r++)n[r]=t.charCodeAt(r);return n};t.API.events.push(["addFont",function(n){var r=void 0,i=n.font,a=n.instance;if(!i.isStandardFont){if(void 0===a)throw new Error("Font does not exist in vFS, import fonts or remove declaration doc.addFont('"+i.postScriptName+"').");if("string"!=typeof(r=false===a.existsFileInVFS(i.postScriptName)?a.loadFile(i.postScriptName):a.getFileFromVFS(i.postScriptName)))throw new Error("Font is not stored as string-data in vFS, import fonts or remove declaration doc.addFont('"+i.postScriptName+"').");!function(n,r){r=/^\x00\x01\x00\x00/.test(r)?e(r):e(f$3(r)),n.metadata=t.API.TTFFont.open(r),n.metadata.Unicode=n.metadata.Unicode||{encoding:{},kerning:{},widths:[]},n.metadata.glyIdsUsed=[0];}(i,r);}}]);}(E),E.API.addSvgAsImage=function(t,e,n,r,a,s,u,c){if(isNaN(e)||isNaN(n))throw o$3.error("jsPDF.addSvgAsImage: Invalid coordinates",arguments),new Error("Invalid coordinates passed to jsPDF.addSvgAsImage");if(isNaN(r)||isNaN(a))throw o$3.error("jsPDF.addSvgAsImage: Invalid measurements",arguments),new Error("Invalid measurements (width and/or height) passed to jsPDF.addSvgAsImage");var l=document.createElement("canvas");l.width=r,l.height=a;var h=l.getContext("2d");h.fillStyle="#fff",h.fillRect(0,0,l.width,l.height);var f={ignoreMouse:true,ignoreAnimation:true,ignoreDimensions:true},d=this;return (i$1.canvg?Promise.resolve(i$1.canvg):__vitePreload(() => import('./index.es.js'),true              ?__vite__mapDeps([3,1]):void 0)).catch(function(t){return Promise.reject(new Error("Could not load canvg: "+t))}).then(function(t){return t.default?t.default:t}).then(function(e){return e.fromString(h,t,f)},function(){return Promise.reject(new Error("Could not load canvg."))}).then(function(t){return t.render(f)}).then(function(){d.addImage(l.toDataURL("image/jpeg",1),e,n,r,a,u,c);})},E.API.putTotalPages=function(t){var e,n=0;parseInt(this.internal.getFont().id.substr(1),10)<15?(e=new RegExp(t,"g"),n=this.internal.getNumberOfPages()):(e=new RegExp(this.pdfEscape16(t,this.internal.getFont()),"g"),n=this.pdfEscape16(this.internal.getNumberOfPages()+"",this.internal.getFont()));for(var r=1;r<=this.internal.getNumberOfPages();r++)for(var i=0;i<this.internal.pages[r].length;i++)this.internal.pages[r][i]=this.internal.pages[r][i].replace(e,n);return this},E.API.viewerPreferences=function(e,n){var r;e=e||{},n=n||false;var i,a,o,s={HideToolbar:{defaultValue:false,value:false,type:"boolean",explicitSet:false,valueSet:[true,false],pdfVersion:1.3},HideMenubar:{defaultValue:false,value:false,type:"boolean",explicitSet:false,valueSet:[true,false],pdfVersion:1.3},HideWindowUI:{defaultValue:false,value:false,type:"boolean",explicitSet:false,valueSet:[true,false],pdfVersion:1.3},FitWindow:{defaultValue:false,value:false,type:"boolean",explicitSet:false,valueSet:[true,false],pdfVersion:1.3},CenterWindow:{defaultValue:false,value:false,type:"boolean",explicitSet:false,valueSet:[true,false],pdfVersion:1.3},DisplayDocTitle:{defaultValue:false,value:false,type:"boolean",explicitSet:false,valueSet:[true,false],pdfVersion:1.4},NonFullScreenPageMode:{defaultValue:"UseNone",value:"UseNone",type:"name",explicitSet:false,valueSet:["UseNone","UseOutlines","UseThumbs","UseOC"],pdfVersion:1.3},Direction:{defaultValue:"L2R",value:"L2R",type:"name",explicitSet:false,valueSet:["L2R","R2L"],pdfVersion:1.3},ViewArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:false,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},ViewClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:false,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:false,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:false,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintScaling:{defaultValue:"AppDefault",value:"AppDefault",type:"name",explicitSet:false,valueSet:["AppDefault","None"],pdfVersion:1.6},Duplex:{defaultValue:"",value:"none",type:"name",explicitSet:false,valueSet:["Simplex","DuplexFlipShortEdge","DuplexFlipLongEdge","none"],pdfVersion:1.7},PickTrayByPDFSize:{defaultValue:false,value:false,type:"boolean",explicitSet:false,valueSet:[true,false],pdfVersion:1.7},PrintPageRange:{defaultValue:"",value:"",type:"array",explicitSet:false,valueSet:null,pdfVersion:1.7},NumCopies:{defaultValue:1,value:1,type:"integer",explicitSet:false,valueSet:null,pdfVersion:1.7}},u=Object.keys(s),c=[],l=0,h=0,f=0;function d(t,e){var n,r=false;for(n=0;n<t.length;n+=1)t[n]===e&&(r=true);return r}if(void 0===this.internal.viewerpreferences&&(this.internal.viewerpreferences={},this.internal.viewerpreferences.configuration=JSON.parse(JSON.stringify(s)),this.internal.viewerpreferences.isSubscribed=false),r=this.internal.viewerpreferences.configuration,"reset"===e||true===n){var p=u.length;for(f=0;f<p;f+=1)r[u[f]].value=r[u[f]].defaultValue,r[u[f]].explicitSet=false;}if("object"===_typeof$1(e))for(a in e)if(o=e[a],d(u,a)&&void 0!==o){if("boolean"===r[a].type&&"boolean"==typeof o)r[a].value=o;else if("name"===r[a].type&&d(r[a].valueSet,o))r[a].value=o;else if("integer"===r[a].type&&Number.isInteger(o))r[a].value=o;else if("array"===r[a].type){for(l=0;l<o.length;l+=1)if(i=true,1===o[l].length&&"number"==typeof o[l][0])c.push(String(o[l]-1));else if(o[l].length>1){for(h=0;h<o[l].length;h+=1)"number"!=typeof o[l][h]&&(i=false);true===i&&c.push([o[l][0]-1,o[l][1]-1].join(" "));}r[a].value="["+c.join(" ")+"]";}else r[a].value=r[a].defaultValue;r[a].explicitSet=true;}return  false===this.internal.viewerpreferences.isSubscribed&&(this.internal.events.subscribe("putCatalog",function(){var t,e=[];for(t in r) true===r[t].explicitSet&&("name"===r[t].type?e.push("/"+t+" /"+r[t].value):e.push("/"+t+" "+r[t].value));0!==e.length&&this.internal.write("/ViewerPreferences\n<<\n"+e.join("\n")+"\n>>");}),this.internal.viewerpreferences.isSubscribed=true),this.internal.viewerpreferences.configuration=r,this},
+function(t){var e=function(t){for(var e=t.length,n=new Uint8Array(e),r=0;r<e;r++)n[r]=t.charCodeAt(r);return n};t.API.events.push(["addFont",function(n){var r=void 0,i=n.font,a=n.instance;if(!i.isStandardFont){if(void 0===a)throw new Error("Font does not exist in vFS, import fonts or remove declaration doc.addFont('"+i.postScriptName+"').");if("string"!=typeof(r=false===a.existsFileInVFS(i.postScriptName)?a.loadFile(i.postScriptName):a.getFileFromVFS(i.postScriptName)))throw new Error("Font is not stored as string-data in vFS, import fonts or remove declaration doc.addFont('"+i.postScriptName+"').");!function(n,r){r=/^\x00\x01\x00\x00/.test(r)?e(r):e(f$3(r)),n.metadata=t.API.TTFFont.open(r),n.metadata.Unicode=n.metadata.Unicode||{encoding:{},kerning:{},widths:[]},n.metadata.glyIdsUsed=[0];}(i,r);}}]);}(E),E.API.addSvgAsImage=function(t,e,n,r,a,s,u,c){if(isNaN(e)||isNaN(n))throw o$3.error("jsPDF.addSvgAsImage: Invalid coordinates",arguments),new Error("Invalid coordinates passed to jsPDF.addSvgAsImage");if(isNaN(r)||isNaN(a))throw o$3.error("jsPDF.addSvgAsImage: Invalid measurements",arguments),new Error("Invalid measurements (width and/or height) passed to jsPDF.addSvgAsImage");var l=document.createElement("canvas");l.width=r,l.height=a;var h=l.getContext("2d");h.fillStyle="#fff",h.fillRect(0,0,l.width,l.height);var f={ignoreMouse:true,ignoreAnimation:true,ignoreDimensions:true},d=this;return (i$1.canvg?Promise.resolve(i$1.canvg):__vitePreload(() => import('./index.es.js'),true              ?__vite__mapDeps([3,2]):void 0)).catch(function(t){return Promise.reject(new Error("Could not load canvg: "+t))}).then(function(t){return t.default?t.default:t}).then(function(e){return e.fromString(h,t,f)},function(){return Promise.reject(new Error("Could not load canvg."))}).then(function(t){return t.render(f)}).then(function(){d.addImage(l.toDataURL("image/jpeg",1),e,n,r,a,u,c);})},E.API.putTotalPages=function(t){var e,n=0;parseInt(this.internal.getFont().id.substr(1),10)<15?(e=new RegExp(t,"g"),n=this.internal.getNumberOfPages()):(e=new RegExp(this.pdfEscape16(t,this.internal.getFont()),"g"),n=this.pdfEscape16(this.internal.getNumberOfPages()+"",this.internal.getFont()));for(var r=1;r<=this.internal.getNumberOfPages();r++)for(var i=0;i<this.internal.pages[r].length;i++)this.internal.pages[r][i]=this.internal.pages[r][i].replace(e,n);return this},E.API.viewerPreferences=function(e,n){var r;e=e||{},n=n||false;var i,a,o,s={HideToolbar:{defaultValue:false,value:false,type:"boolean",explicitSet:false,valueSet:[true,false],pdfVersion:1.3},HideMenubar:{defaultValue:false,value:false,type:"boolean",explicitSet:false,valueSet:[true,false],pdfVersion:1.3},HideWindowUI:{defaultValue:false,value:false,type:"boolean",explicitSet:false,valueSet:[true,false],pdfVersion:1.3},FitWindow:{defaultValue:false,value:false,type:"boolean",explicitSet:false,valueSet:[true,false],pdfVersion:1.3},CenterWindow:{defaultValue:false,value:false,type:"boolean",explicitSet:false,valueSet:[true,false],pdfVersion:1.3},DisplayDocTitle:{defaultValue:false,value:false,type:"boolean",explicitSet:false,valueSet:[true,false],pdfVersion:1.4},NonFullScreenPageMode:{defaultValue:"UseNone",value:"UseNone",type:"name",explicitSet:false,valueSet:["UseNone","UseOutlines","UseThumbs","UseOC"],pdfVersion:1.3},Direction:{defaultValue:"L2R",value:"L2R",type:"name",explicitSet:false,valueSet:["L2R","R2L"],pdfVersion:1.3},ViewArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:false,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},ViewClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:false,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintArea:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:false,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintClip:{defaultValue:"CropBox",value:"CropBox",type:"name",explicitSet:false,valueSet:["MediaBox","CropBox","TrimBox","BleedBox","ArtBox"],pdfVersion:1.4},PrintScaling:{defaultValue:"AppDefault",value:"AppDefault",type:"name",explicitSet:false,valueSet:["AppDefault","None"],pdfVersion:1.6},Duplex:{defaultValue:"",value:"none",type:"name",explicitSet:false,valueSet:["Simplex","DuplexFlipShortEdge","DuplexFlipLongEdge","none"],pdfVersion:1.7},PickTrayByPDFSize:{defaultValue:false,value:false,type:"boolean",explicitSet:false,valueSet:[true,false],pdfVersion:1.7},PrintPageRange:{defaultValue:"",value:"",type:"array",explicitSet:false,valueSet:null,pdfVersion:1.7},NumCopies:{defaultValue:1,value:1,type:"integer",explicitSet:false,valueSet:null,pdfVersion:1.7}},u=Object.keys(s),c=[],l=0,h=0,f=0;function d(t,e){var n,r=false;for(n=0;n<t.length;n+=1)t[n]===e&&(r=true);return r}if(void 0===this.internal.viewerpreferences&&(this.internal.viewerpreferences={},this.internal.viewerpreferences.configuration=JSON.parse(JSON.stringify(s)),this.internal.viewerpreferences.isSubscribed=false),r=this.internal.viewerpreferences.configuration,"reset"===e||true===n){var p=u.length;for(f=0;f<p;f+=1)r[u[f]].value=r[u[f]].defaultValue,r[u[f]].explicitSet=false;}if("object"===_typeof$1(e))for(a in e)if(o=e[a],d(u,a)&&void 0!==o){if("boolean"===r[a].type&&"boolean"==typeof o)r[a].value=o;else if("name"===r[a].type&&d(r[a].valueSet,o))r[a].value=o;else if("integer"===r[a].type&&Number.isInteger(o))r[a].value=o;else if("array"===r[a].type){for(l=0;l<o.length;l+=1)if(i=true,1===o[l].length&&"number"==typeof o[l][0])c.push(String(o[l]-1));else if(o[l].length>1){for(h=0;h<o[l].length;h+=1)"number"!=typeof o[l][h]&&(i=false);true===i&&c.push([o[l][0]-1,o[l][1]-1].join(" "));}r[a].value="["+c.join(" ")+"]";}else r[a].value=r[a].defaultValue;r[a].explicitSet=true;}return  false===this.internal.viewerpreferences.isSubscribed&&(this.internal.events.subscribe("putCatalog",function(){var t,e=[];for(t in r) true===r[t].explicitSet&&("name"===r[t].type?e.push("/"+t+" /"+r[t].value):e.push("/"+t+" "+r[t].value));0!==e.length&&this.internal.write("/ViewerPreferences\n<<\n"+e.join("\n")+"\n>>");}),this.internal.viewerpreferences.isSubscribed=true),this.internal.viewerpreferences.configuration=r,this},
 /** ====================================================================
  * @license
  * jsPDF XMP metadata plugin
@@ -220201,7 +220241,7 @@ function useReportAnalytics({
     const optionSetIds = [...new Set(fields.filter((f) => f.optionSetId).map((f) => f.optionSetId))];
     if (optionSetIds.length) {
       try {
-        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
         const allOptionSets = await LF.getItem("optionSets", "metadata") || [];
         optionSetIds.forEach((osId) => {
           const os = allOptionSets.find((o) => o.id === osId);
@@ -220218,7 +220258,7 @@ function useReportAnalytics({
     const hasOuField = fields.some((f) => f.valueType === "ORGANISATION_UNIT");
     if (hasOuField) {
       try {
-        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
         const allOus = await LF.getItem("userOrganisationUnits", "userOrgUnits") || [];
         allOus.forEach((ou) => { ouNames[ou.id] = ou.displayName || ou.name || ou.id; });
       } catch (_) {}
@@ -220334,7 +220374,7 @@ function useReportAnalytics({
     const allOptSetIds = [...new Set(fields.filter((f) => f.optionSetId).map((f) => f.optionSetId))];
     if (allOptSetIds.length || cfg.equipmentNameOptionSetId) {
       try {
-        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
         const allOptionSets = await LF.getItem("optionSets", "metadata") || [];
         // Equipment name map (for TEA resolution)
         if (cfg.equipmentNameOptionSetId) {
@@ -220358,7 +220398,7 @@ function useReportAnalytics({
     const hasOuField = fields.some((f) => f.valueType === "ORGANISATION_UNIT");
     if (hasOuField) {
       try {
-        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
         const allOus = await LF.getItem("userOrganisationUnits", "userOrgUnits") || [];
         allOus.forEach((ou) => { ouNames[ou.id] = ou.displayName || ou.name || ou.id; });
       } catch (_) {}
@@ -220497,7 +220537,7 @@ function useReportAnalytics({
     // Resolve equipment name codes → display names
     let equipNameMap = {};
     try {
-      const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+      const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
       const allOptionSets = await LF.getItem("optionSets", "metadata") || [];
       const equipOS = allOptionSets.find((os) => os.id === equipmentNameOptionSetId);
       if (equipOS?.options) {
@@ -220510,7 +220550,7 @@ function useReportAnalytics({
     // Resolve org unit UIDs → display names (for ward DE values)
     let ouNames = {};
     try {
-      const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+      const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
       const allOus = await LF.getItem("userOrganisationUnits", "userOrgUnits") || [];
       allOus.forEach((ou) => { ouNames[ou.id] = ou.displayName || ou.name || ou.id; });
     } catch (_) {}
@@ -220716,7 +220756,7 @@ function useReportAnalytics({
     // Resolve option sets: equipment name, issue description, priority
     let equipNameMap = {}, issueMap = {}, priorityMap = {};
     try {
-      const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+      const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
       const allOptionSets = await LF.getItem("optionSets", "metadata") || [];
       const resolve = (osId, target) => {
         const os = allOptionSets.find((o) => o.id === osId);
@@ -220730,7 +220770,7 @@ function useReportAnalytics({
     // Resolve org unit UIDs → display names
     let ouNames = {};
     try {
-      const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+      const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
       const allOus = await LF.getItem("userOrganisationUnits", "userOrgUnits") || [];
       allOus.forEach((ou) => { ouNames[ou.id] = ou.displayName || ou.name || ou.id; });
     } catch (_) {}
@@ -220863,7 +220903,7 @@ function useReportAnalytics({
     // Resolve spare part option set codes → display names
     let partNameMap = {};
     try {
-      const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+      const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
       const allOptionSets = await LF.getItem("optionSets", "metadata") || [];
       const partOS = allOptionSets.find((os) => os.id === sparePartOptionSetId);
       if (partOS?.options) {
@@ -221065,7 +221105,7 @@ function useReportAnalytics({
         let equipNameMap = {};
         let ouNames = {};
         try {
-          const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+          const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
           const allOptionSets = await LF.getItem("optionSets", "metadata") || [];
           const equipOS = allOptionSets.find((os) => os.id === equipNameOptionSetId);
           if (equipOS?.options) {
@@ -221206,7 +221246,7 @@ function useReportAnalytics({
         filtered.forEach((ev) => { ouNames[ev.orgUnit] = ev.orgUnit; });
 
         try {
-          const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+          const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
           const allOus = await LF.getItem("userOrganisationUnits", "userOrgUnits") || [];
           allOus.forEach((ou) => { if (ouNames[ou.id] !== undefined) ouNames[ou.id] = ou.displayName || ou.name; });
         } catch (_) {}
@@ -221259,7 +221299,7 @@ function useReportAnalytics({
       let equipNameMap = {};
       if (equipmentNameOptionSetId) {
         try {
-          const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+          const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
           const allOptionSets = await LF.getItem("optionSets", "metadata") || [];
           const equipOS = allOptionSets.find((os) => os.id === equipmentNameOptionSetId);
           if (equipOS?.options) {
@@ -221365,7 +221405,7 @@ function useReportAnalytics({
       // Resolve equipment name option set
       let equipNameMap = {};
       try {
-        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
         const allOptionSets = await LF.getItem("optionSets", "metadata") || [];
         const equipOS = allOptionSets.find((os) => os.id === equipmentNameOptionSetId);
         if (equipOS?.options) {
@@ -221444,7 +221484,7 @@ function useReportAnalytics({
       let issueNameMap = {};
       let issueOrder = [];
       try {
-        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
         const allOptionSets = await LF.getItem("optionSets", "metadata") || [];
         const issueOS = allOptionSets.find((os) => os.id === issueOptionSetId);
         if (issueOS?.options) {
@@ -221583,7 +221623,7 @@ function useReportAnalytics({
       // Resolve option sets: part names, equipment names, reasons
       let partNameMap = {}, equipNameMap = {}, reasonNameMap = {};
       try {
-        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
         const allOptionSets = await LF.getItem("optionSets", "metadata") || [];
         const resolveOS = (osId, target) => {
           const os = allOptionSets.find((o) => o.id === osId);
@@ -221676,7 +221716,7 @@ function useReportAnalytics({
       const ouNames = {};
       filtered.forEach((ev) => { ouNames[ev.orgUnit] = ev.orgUnit; });
       try {
-        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
         const allOus = await LF.getItem("userOrganisationUnits", "userOrgUnits") || [];
         allOus.forEach((ou) => { if (ouNames[ou.id] !== undefined) ouNames[ou.id] = ou.displayName || ou.name; });
       } catch (_) {}
@@ -221712,7 +221752,7 @@ function useReportAnalytics({
       let priorityNameMap = {};
       let priorityOrder = [];
       try {
-        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+        const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
         const allOptionSets = await LF.getItem("optionSets", "metadata") || [];
         const priorityOS = allOptionSets.find((os) => os.id === cfg.priorityOptionSetId);
         if (priorityOS?.options) {
@@ -221813,7 +221853,7 @@ function useReportAnalytics({
     let priorityNameMap = {}; // code → display name
     let priorityOrder = [];   // ordered list of codes from option set
     try {
-      const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+      const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
       const allOptionSets = await LF.getItem("optionSets", "metadata") || [];
       const priorityOS = allOptionSets.find((os) => os.id === cfg.priorityOptionSetId);
       if (priorityOS?.options) {
@@ -221829,7 +221869,7 @@ function useReportAnalytics({
     // Resolve org unit names from LocalForage — build a full UID→name map — build a full UID→name map
     const ouNames = {};
     try {
-      const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([0,1]):void 0);
+      const { default: LF } = await __vitePreload(async () => { const { default: LF } = await import('./LocalForageService.js').then(n => n.a);return { default: LF }},true              ?__vite__mapDeps([1,2]):void 0);
       const allOus = await LF.getItem("userOrganisationUnits", "userOrgUnits") || [];
       allOus.forEach((ou) => { ouNames[ou.id] = ou.displayName || ou.name || ou.id; });
     } catch (_) {}

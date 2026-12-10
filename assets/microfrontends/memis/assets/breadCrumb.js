@@ -1,5 +1,5 @@
 import { importShared } from './__federation_fn_import.js';
-import { d as dataStore } from './index3.js';
+import dataStore from './index3.js';
 import { L as LocalForageService } from './LocalForageService.js';
 import { r as requireReact } from './index2.js';
 
@@ -7942,75 +7942,53 @@ const dataStoreInit = async (forceRefresh = false) => {
   }
 };
 
-// // src/dhis2/metadataInit.js
-// import dataStore from "../services/Store/index";
-// import LocalForageServiceInstance from "../utils/storage/LocalForageService";
-
-
-const STORE_NAME = "metadata";
-const OPTION_SETS_KEY = "optionSets";
+// src/dhis2/metadataInit.js
 
 /**
- * Initialize and cache DHIS2 metadata.
+ * Initialize and cache DHIS2 metadata (optionSets, etc.)
+ * This runs once on login to cache frequently accessed metadata
  */
 const metadataInit = async (forceRefresh = false) => {
   try {
+    // Check if we already have cached metadata (unless forcing refresh)
     if (!forceRefresh) {
-      const cachedOptionSets =
-        await LocalForageService.getItem(
-          OPTION_SETS_KEY,
-          STORE_NAME
-        );
-
-      if (Array.isArray(cachedOptionSets)) {
-        console.log(
-          "Metadata loaded from cache:",
-          cachedOptionSets.length,
-          "optionSets"
-        );
-
+      const cachedOptionSets = await LocalForageService.getItem("optionSets", "metadata");
+      if (cachedOptionSets && Array.isArray(cachedOptionSets) && cachedOptionSets.length > 0) {
+        console.log("Metadata loaded from cache:", cachedOptionSets.length, "optionSets");
         return null;
       }
     }
 
     console.log("Fetching metadata from API...");
 
-    const response = await dataStore.get(
+    // Fetch all optionSets with their options
+    const optionSetsResponse = await dataStore.get(
       "optionSets?fields=id,name,code,options[id,code,name]&paging=false"
     );
 
-    const optionSets = response?.data?.optionSets || [];
+    const optionSets = optionSetsResponse?.data?.optionSets || [];
 
-    await LocalForageService.setItem(
-      OPTION_SETS_KEY,
-      optionSets,
-      STORE_NAME
-    );
+    // Cache optionSets
+    await LocalForageService.setItem("optionSets", optionSets, "metadata");
 
-    console.log(
-      "Metadata initialized and cached:",
-      optionSets.length,
-      "optionSets"
-    );
-
+    console.log("Metadata initialized and cached:", optionSets.length, "optionSets");
     return null;
 
   } catch (error) {
-    console.error("Metadata initialization failed:", error);
+    console.log("Metadata initialization failed:", error);
     return error;
   }
 };
 
+/**
+ * Get all cached optionSets
+ */
 const getAllOptionSetsFromCache = async () => {
   try {
-    const optionSets = await LocalForageService.getItem(
-      OPTION_SETS_KEY,
-      STORE_NAME
-    );
-
-    return Array.isArray(optionSets) ? optionSets : [];
+    const cachedOptionSets = await LocalForageService.getItem("optionSets", "metadata");
+    return cachedOptionSets || [];
   } catch (error) {
-    console.error("Error getting all optionSets:", error);
+    console.log("Error getting all optionSets from cache:", error);
     return [];
   }
 };
@@ -9557,4 +9535,105 @@ const sendNotification = async (
   }
 };
 
-export { checkmarkOutline as $, albumsOutline as A, BrowserRouter as B, IonButtons as C, DataStoreProvider as D, IonMenuButton as E, IonButton as F, mailOutline as G, notificationsOutline as H, IonMenuToggle as I, IonBadge as J, personCircleOutline as K, Link as L, MEMISContext as M, reloadCircle as N, ORGANISATION_UNITS_DESCENDANTS as O, PROGRAMS_FIELDS as P, logOutOutline as Q, showToast as R, SuspenseLoader as S, ToastItem as T, USER_ORGANISATION_UNITS as U, Outlet as V, closeOutline as W, chevronDownOutline as X, searchOutline as Y, IonSpinner as Z, __vitePreload as _, PROGRAM_RULES_FIELDS as a, useParams as a$, closeCircle as a0, IonGrid as a1, IonRow as a2, IonCol as a3, chevronUpOutline as a4, IonInput as a5, IonRadioGroup as a6, IonRadio as a7, IonCard as a8, IonCardContent as a9, createOutline as aA, ellipsisVertical as aB, arrowUp as aC, arrowDown as aD, removeOutline as aE, IonSearchbar as aF, filterOutline as aG, qrCodeOutline as aH, IonModal as aI, IonSelect as aJ, IonSelectOption as aK, api as aL, businessOutline as aM, getAllOptionSetsFromCache as aN, calendarOutline as aO, locationOutline as aP, personOutline as aQ, timeOutline as aR, usePermissions as aS, removeCircleOutline as aT, addCircleOutline as aU, useDataStore as aV, IonInputPasswordToggle as aW, checkmarkDoneOutline as aX, IonBreadcrumbs as aY, IonBreadcrumb as aZ, chevronForward as a_, warningOutline as aa, constructOutline as ab, arrowForward as ac, chevronForwardOutline as ad, IonPage as ae, metadataInit as af, hardwareChipOutline as ag, settingsOutline as ah, addOutline as ai, y as aj, close as ak, imageOutline as al, document$1 as am, IonText as an, alertCircleOutline as ao, arrowBackCircleOutline as ap, chevronBackOutline as aq, saveOutline as ar, IonLoading as as, IonCheckbox as at, IonPopover as au, IonDatetime as av, IonTextarea as aw, IonCardHeader as ax, IonCardTitle as ay, useSearchParams as az, PermissionsProvider as b, I$8 as b$, IonAvatar as b0, IonActionSheet as b1, IonFooter as b2, downloadOutline as b3, eyeOutline as b4, printOutline as b5, IonCardSubtitle as b6, PROGRAM_STAGES_FIELDS as b7, informationCircleOutline as b8, homeOutline as b9, IonToast as bA, archiveOutline as bB, closeCircleOutline as bC, IonBackButton as bD, documentTextOutline as bE, layersOutline as bF, Routes as bG, Route as bH, Navigate as bI, o$e as bJ, n$d as bK, v$e as bL, o$f as bM, x$a as bN, H$7 as bO, l$a as bP, t$j as bQ, P$8 as bR, c$8 as bS, t$5 as bT, u$g as bU, c$t as bV, i$5 as bW, d$j as bX, a$2 as bY, m$d as bZ, r$v as b_, arrowBackOutline as ba, trash as bb, IonAlert as bc, addCircle as bd, refresh as be, orgUnitGroupsInit as bf, useIonToast as bg, IonToggle as bh, IonTabs as bi, IonTabBar as bj, IonTabButton as bk, settings as bl, lockClosed as bm, documentLock as bn, business as bo, informationCircle as bp, barChart as bq, IonTab as br, checkmarkCircleOutline as bs, checkmarkCircle as bt, chatbubbleOutline as bu, analyticsOutline as bv, lockClosedOutline as bw, refreshOutline as bx, peopleOutline as by, add as bz, setupIonicReact as c, documentText as d, setActiveProgramCookie as e, useNavigate as f, IonItem as g, IonIcon as h, icons as i, jsxRuntimeExports as j, IonLabel as k, IonRefresher as l, IonRefresherContent as m, isPlatform as n, IonMenu as o, IonHeader as p, IonToolbar as q, renderListByUserRole as r, sendNotification as s, IonTitle as t, useLocation as u, IonContent as v, IonList as w, home as x, IonAccordionGroup as y, IonAccordion as z };
+const MEMIS_STORAGE_KEYS = [
+  "memisAuthData",
+  "memisAuthPending",
+  "memisCredentials",
+  "memisViewSettings",
+  "memis_events_endpoint_v4",
+  "memis_events_endpoint_v4_oumode",
+  "memis_reminders_autostart",
+  "memis_reminders_debug",
+  "memis_reminders_dedup_v1",
+  "dataStore",
+  "notificationConfigurations",
+  "qrCodesConfig",
+];
+
+const MEMIS_COOKIE_NAMES = ["memis_cookie"];
+
+const isMemisStorageKey = (key) =>
+  key.toLowerCase().includes("memis") ||
+  key.startsWith("localforage/memiscache/") ||
+  MEMIS_STORAGE_KEYS.includes(key);
+
+const removeMatchingStorageKeys = (storage) => {
+  Object.keys(storage).forEach((key) => {
+    if (isMemisStorageKey(key)) {
+      storage.removeItem(key);
+    }
+  });
+
+  MEMIS_STORAGE_KEYS.forEach((key) => storage.removeItem(key));
+};
+
+const clearCookie = (name) => {
+  ["/", "/memis"].forEach((path) => {
+    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=${path};`;
+  });
+};
+
+const deleteIndexedDb = (name) =>
+  new Promise((resolve) => {
+    const request = indexedDB.deleteDatabase(name);
+    request.onsuccess = () => resolve();
+    request.onerror = () => resolve();
+    request.onblocked = () => resolve();
+  });
+
+const clearIndexedDbStores = (name) =>
+  new Promise((resolve) => {
+    const request = indexedDB.open(name);
+
+    request.onerror = () => resolve();
+    request.onupgradeneeded = () => {
+      request.transaction?.abort();
+      resolve();
+    };
+    request.onsuccess = () => {
+      const db = request.result;
+      const storeNames = Array.from(db.objectStoreNames);
+
+      if (!storeNames.length) {
+        db.close();
+        resolve();
+        return;
+      }
+
+      const transaction = db.transaction(storeNames, "readwrite");
+      storeNames.forEach((storeName) => transaction.objectStore(storeName).clear());
+      transaction.oncomplete = () => {
+        db.close();
+        resolve();
+      };
+      transaction.onerror = () => {
+        db.close();
+        resolve();
+      };
+      transaction.onabort = () => {
+        db.close();
+        resolve();
+      };
+    };
+  });
+
+async function clearMemisStorage() {
+  const databaseNames = new Set(["memiscache"]);
+
+  if (indexedDB.databases) {
+    const databases = await indexedDB.databases();
+    databases.forEach((db) => {
+      if (db.name?.toLowerCase().includes("memis")) {
+        databaseNames.add(db.name);
+      }
+    });
+  }
+
+  await Promise.all(Array.from(databaseNames).map(clearIndexedDbStores));
+  await Promise.all(Array.from(databaseNames).map(deleteIndexedDb));
+  removeMatchingStorageKeys(localStorage);
+  removeMatchingStorageKeys(sessionStorage);
+  MEMIS_COOKIE_NAMES.forEach(clearCookie);
+}
+
+export { IonSpinner as $, IonAccordion as A, BrowserRouter as B, albumsOutline as C, DataStoreProvider as D, IonButtons as E, IonMenuButton as F, IonButton as G, mailOutline as H, IonMenuToggle as I, notificationsOutline as J, IonBadge as K, Link as L, MEMISContext as M, personCircleOutline as N, ORGANISATION_UNITS_DESCENDANTS as O, PROGRAMS_FIELDS as P, reloadCircle as Q, logOutOutline as R, SuspenseLoader as S, ToastItem as T, USER_ORGANISATION_UNITS as U, showToast as V, Outlet as W, closeOutline as X, chevronDownOutline as Y, searchOutline as Z, __vitePreload as _, PROGRAM_RULES_FIELDS as a, chevronForward as a$, checkmarkOutline as a0, closeCircle as a1, IonGrid as a2, IonRow as a3, IonCol as a4, chevronUpOutline as a5, IonInput as a6, IonRadioGroup as a7, IonRadio as a8, IonCard as a9, useSearchParams as aA, createOutline as aB, ellipsisVertical as aC, arrowUp as aD, arrowDown as aE, removeOutline as aF, IonSearchbar as aG, filterOutline as aH, qrCodeOutline as aI, IonModal as aJ, IonSelect as aK, IonSelectOption as aL, api as aM, businessOutline as aN, getAllOptionSetsFromCache as aO, calendarOutline as aP, locationOutline as aQ, personOutline as aR, timeOutline as aS, usePermissions as aT, removeCircleOutline as aU, addCircleOutline as aV, useDataStore as aW, IonInputPasswordToggle as aX, checkmarkDoneOutline as aY, IonBreadcrumbs as aZ, IonBreadcrumb as a_, IonCardContent as aa, warningOutline as ab, constructOutline as ac, arrowForward as ad, chevronForwardOutline as ae, IonPage as af, metadataInit as ag, hardwareChipOutline as ah, settingsOutline as ai, addOutline as aj, y as ak, close as al, imageOutline as am, document$1 as an, IonText as ao, alertCircleOutline as ap, arrowBackCircleOutline as aq, chevronBackOutline as ar, saveOutline as as, IonLoading as at, IonCheckbox as au, IonPopover as av, IonDatetime as aw, IonTextarea as ax, IonCardHeader as ay, IonCardTitle as az, PermissionsProvider as b, r$v as b$, useParams as b0, IonAvatar as b1, IonActionSheet as b2, IonFooter as b3, downloadOutline as b4, eyeOutline as b5, printOutline as b6, IonCardSubtitle as b7, PROGRAM_STAGES_FIELDS as b8, informationCircleOutline as b9, add as bA, IonToast as bB, archiveOutline as bC, closeCircleOutline as bD, IonBackButton as bE, documentTextOutline as bF, layersOutline as bG, Routes as bH, Route as bI, Navigate as bJ, o$e as bK, n$d as bL, v$e as bM, o$f as bN, x$a as bO, H$7 as bP, l$a as bQ, t$j as bR, P$8 as bS, c$8 as bT, t$5 as bU, u$g as bV, c$t as bW, i$5 as bX, d$j as bY, a$2 as bZ, m$d as b_, homeOutline as ba, arrowBackOutline as bb, trash as bc, IonAlert as bd, addCircle as be, refresh as bf, orgUnitGroupsInit as bg, useIonToast as bh, IonToggle as bi, IonTabs as bj, IonTabBar as bk, IonTabButton as bl, settings as bm, lockClosed as bn, documentLock as bo, business as bp, informationCircle as bq, barChart as br, IonTab as bs, checkmarkCircleOutline as bt, checkmarkCircle as bu, chatbubbleOutline as bv, analyticsOutline as bw, lockClosedOutline as bx, refreshOutline as by, peopleOutline as bz, setupIonicReact as c, I$8 as c0, documentText as d, setActiveProgramCookie as e, clearMemisStorage as f, useNavigate as g, IonItem as h, icons as i, jsxRuntimeExports as j, IonIcon as k, IonLabel as l, IonRefresher as m, IonRefresherContent as n, isPlatform as o, IonMenu as p, IonHeader as q, renderListByUserRole as r, sendNotification as s, IonToolbar as t, useLocation as u, IonTitle as v, IonContent as w, IonList as x, home as y, IonAccordionGroup as z };

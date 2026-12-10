@@ -1,4 +1,4 @@
-import { b_ as r$1, b$ as I } from './breadCrumb.js';
+import { b$ as r$1, c0 as I } from './breadCrumb.js';
 
 /*!
  * (C) Ionic http://ionicframework.com - MIT License

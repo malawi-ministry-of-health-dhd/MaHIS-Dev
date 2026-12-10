@@ -1,8 +1,8 @@
 const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/Layout.js","assets/__federation_fn_import.js","assets/breadCrumb.js","assets/index3.js","assets/LocalForageService.js","assets/_commonjsHelpers.js","assets/index2.js"])))=>i.map(i=>d[i]);
 import { importShared } from './__federation_fn_import.js';
-import { j as jsxRuntimeExports, M as MEMISContext, d as documentText, P as PROGRAMS_FIELDS, a as PROGRAM_RULES_FIELDS, U as USER_ORGANISATION_UNITS, O as ORGANISATION_UNITS_DESCENDANTS, u as useLocation, r as renderListByUserRole, D as DataStoreProvider, b as PermissionsProvider, s as sendNotification, c as setupIonicReact, _ as __vitePreload, e as setActiveProgramCookie, B as BrowserRouter, T as ToastItem, S as SuspenseLoader } from './breadCrumb.js';
+import { j as jsxRuntimeExports, M as MEMISContext, d as documentText, P as PROGRAMS_FIELDS, a as PROGRAM_RULES_FIELDS, U as USER_ORGANISATION_UNITS, O as ORGANISATION_UNITS_DESCENDANTS, u as useLocation, r as renderListByUserRole, D as DataStoreProvider, b as PermissionsProvider, s as sendNotification, c as setupIonicReact, _ as __vitePreload, e as setActiveProgramCookie, B as BrowserRouter, T as ToastItem, S as SuspenseLoader, f as clearMemisStorage } from './breadCrumb.js';
 import { r as requireReactDom } from './index.js';
-import { d as dataStore, c as clearMemisStorage } from './index3.js';
+import dataStore from './index3.js';
 import { L as LocalForageService } from './LocalForageService.js';
 
 var client = {};
@@ -478,7 +478,6 @@ function ProgramProvider({ children }) {
       const rulesPayload = await dataStore.get(
         `programRules?fields=${encodeFields(PROGRAM_RULES_FIELDS)}&paging=false`
       );
-      console.log({ programPayload });
       const asArray = (p, key) => Array.isArray(p?.[key]) ? p[key] : Array.isArray(p) ? p : [];
       const programList = asArray(programPayload?.data, "programs");
       const rulesList = asArray(rulesPayload?.data, "programRules");
@@ -517,7 +516,7 @@ function ProgramProvider({ children }) {
         "programRules",
         "programRules"
       );
-      if (cachedPrograms && cachedPrograms?.length > 0 && cachedRules) {
+      if (cachedPrograms && cachedRules) {
         const rulesByProgram = cachedRules.reduce((acc, rule) => {
           const id = rule?.program?.id;
           if (id) (acc[id] = acc[id] || []).push(rule);
@@ -1726,6 +1725,10 @@ function ArchivedEquipmentProvider({
           error: null
         };
       } catch (err) {
+        console.error(
+          "[ArchivedEquipmentProvider] Failed to load archived equipment:",
+          err
+        );
         setArchivedEquipment([]);
         setError(err);
         return {
@@ -1828,6 +1831,10 @@ function ArchivedEquipmentProvider({
           error: null
         };
       } catch (err) {
+        console.error(
+          "[ArchivedEquipmentProvider] Failed to load equipment:",
+          err
+        );
         setSelectedArchivedEquipment(
           null
         );
