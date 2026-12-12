@@ -1,1 +1,0 @@
-import{b as a}from"./observation_service-HmJvoWdo.js";let o=[];const s=async()=>{if(o.length)return o;try{const r=await a.getAllPrograms(),t=Array.isArray(r)?r:r?.records??[];t.length&&(o=t)}catch(r){console.warn("Could not read the program list:",r)}return o};export{s as l};
