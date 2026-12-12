@@ -1,1 +1,0 @@
-import{S as i}from"./service-BMe9K5QF.js";const c="Ordered at another facility",n=(t,e=i.getUserLocationId())=>{const o=Number(t?.location_id),r=Number(e);return o>0&&r>0&&o!==r};export{c as O,n as i};
