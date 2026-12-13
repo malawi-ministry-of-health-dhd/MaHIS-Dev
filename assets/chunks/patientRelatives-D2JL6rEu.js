@@ -1,0 +1,1 @@
+const d=r=>{const e=r?.guardianInformation?.saved,i=Array.isArray(e)?e.filter(Boolean):[];if(i.length===0)return{guardian:null,nextOfKin:null};const a=i.find(n=>!!n?.national_id)||i[0],o=i.find(n=>n?.person_id!==a?.person_id&&!n?.national_id)||i.find(n=>n?.person_id!==a?.person_id)||null;return{guardian:a,nextOfKin:o}};export{d as r};
