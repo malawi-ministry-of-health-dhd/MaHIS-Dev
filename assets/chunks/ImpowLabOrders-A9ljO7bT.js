@@ -1,1 +1,0 @@
-import t from"./LabOrdersList-DXgR5jk1.js";import{H as e,o,f as r}from"../index-XM71VF3Q.js";const m=e({__name:"ImpowLabOrders",setup(s){return(a,n)=>(o(),r(t,{"show-add-test-button":!0,"show-send-to-lab-button":!1}))}});export{m as default};
