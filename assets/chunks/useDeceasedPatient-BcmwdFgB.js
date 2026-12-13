@@ -1,1 +1,0 @@
-import{D as s,C as e}from"../index-pgGOn4MM.js";import{useDemographicsStore as o}from"./DemographicStore-BjQTXQp1.js";import{g as i}from"./dead_patient-BWCKREeJ.js";function c(){const{patient:a}=s(o()),t=e(()=>i(a.value));return{isDeceased:e(()=>t.value.isDeceased),dateOfDeath:e(()=>t.value.dateOfDeath)}}export{c as u};
