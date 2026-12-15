@@ -1,1 +1,0 @@
-import{a6 as i,a$ as l,aZ as r}from"../index-BBsab8hc.js";function d(a,o=300){let t=null,e=null;i(()=>{t=l(n=>{`${(n?.detail||{})?.dbName||""}`.trim().toLowerCase()==="mnh_stats"&&(e&&window.clearTimeout(e),e=window.setTimeout(()=>{e=null,a()},o))})}),r(()=>{t?.(),t=null,e&&(window.clearTimeout(e),e=null)})}export{d as u};
