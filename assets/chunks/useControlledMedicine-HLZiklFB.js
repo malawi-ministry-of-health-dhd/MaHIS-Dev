@@ -1,1 +1,0 @@
-import{a6 as r,t}from"../index-Ix3dT3KX.js";import{l,a as n,b as s,i as a}from"./controlled_medicine_service-BLLu53PY.js";const u=()=>(r(()=>{l()}),{allowDrug:e=>{const o=n({...e,controlled:a(e)},s());return o?(t(o.message,8e3),o.allowed):!0}});export{u};
