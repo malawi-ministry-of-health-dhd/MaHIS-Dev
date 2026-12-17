@@ -1,1 +1,0 @@
-import{a6 as i,b1 as l,a_ as r}from"../index-Cxlu-km3.js";function d(o,a=300){let t=null,e=null;i(()=>{t=l(n=>{`${(n?.detail||{})?.dbName||""}`.trim().toLowerCase()==="mnh_stats"&&(e&&window.clearTimeout(e),e=window.setTimeout(()=>{e=null,o()},a))})}),r(()=>{t?.(),t=null,e&&(window.clearTimeout(e),e=null)})}export{d as u};

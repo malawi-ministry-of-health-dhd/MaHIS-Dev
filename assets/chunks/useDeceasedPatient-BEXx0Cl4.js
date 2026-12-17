@@ -1,1 +1,0 @@
-import{M as s,u as o,J as e}from"../index-Cxlu-km3.js";import{g as i}from"./dead_patient-DeIOV05n.js";function D(){const{patient:a}=s(o()),t=e(()=>i(a.value));return{isDeceased:e(()=>t.value.isDeceased),dateOfDeath:e(()=>t.value.dateOfDeath)}}export{D as u};
