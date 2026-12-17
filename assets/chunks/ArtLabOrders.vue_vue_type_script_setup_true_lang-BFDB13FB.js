@@ -1,0 +1,1 @@
+import t from"./LabOrdersList-BaZeRUk2.js";import{O as e,o,i as r}from"../index-Cxlu-km3.js";const p=e({__name:"ArtLabOrders",setup(s){return(a,n)=>(o(),r(t,{"show-add-test-button":!0,"show-send-to-lab-button":!1}))}});export{p as _};

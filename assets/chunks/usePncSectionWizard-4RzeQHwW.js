@@ -1,0 +1,1 @@
+import{u as r}from"./useAncSectionWizard-DF3uPP61.js";function a(e){return r({...e,homeButtonText:e.homeButtonText??"Return to PNC Home",reviewOnlyWhenSaved:e.reviewOnlyWhenSaved??!0,allowSavedSectionEdit:e.allowSavedSectionEdit??!1,preserveDraftsOnReopen:e.preserveDraftsOnReopen??!0,resumeAfterSaveAndLeave:e.resumeAfterSaveAndLeave??!0})}export{a as u};
