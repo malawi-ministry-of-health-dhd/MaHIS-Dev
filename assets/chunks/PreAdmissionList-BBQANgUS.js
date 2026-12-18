@@ -1,0 +1,34 @@
+import{Q as x,aY as E,M as L,u as F,cr as V,O as G,o as H,j as J,s as _,q as u,R as P,am as j,ao as z,A as K,K as p,t as d,P as A,H as S,cE as Q,X}from"../index-BOtqC9rA.js";import{T as Y}from"./Toolbar-CELLyR_a.js";import{R as U}from"./ReusableDataTable-EjoM0bex.js";import{G as Z}from"./GoBack-FXKEj9n2.js";import{c as tt}from"./Alerts-C-cVFjY4.js";import{i as w}from"./svg-DSlFgCtU.js";import{P as et}from"./patient_opd_list-rcZncS6e.js";import{C as at}from"./CPR-DiU93nZe.js";import{r as it}from"./ipd_context-BXH3KtUh.js";import{O as nt}from"./observation_service-BxK2Khol.js";import{E as st}from"./encounter_type-B3oinfun.js";import{B as rt}from"./BedService-CGdXeei6.js";import{l as ot,b as I}from"./bed_management_setting-BaHhb-0a.js";import{admitPatientToWard as dt}from"./ipd_admission_service-Dj-RtXzY.js";import{p as ct}from"./useSectionPicker-p4TdaE4D.js";import{b as lt}from"./printout_service-Bo_lQav1.js";import{m as mt}from"./medicalInpatientVisits-CIkR-ct0.js";import{m as ut,i as pt}from"./medicalInpatientSections-dLB_94s9.js";import{_ as bt}from"./_plugin-vue_export-helper-DlAUqK2U.js";const ft=x({__name:"PreAdmissionList",setup(vt){const c=E(),r=L(),b=F(),f=K([]),N=["Visit No","First Name","Last Name","MRN","Gender","Arrival Time","Waiting Time","Ward","Actions"],D={responsive:!0,ordering:!1,buttons:[]},l=it(),v=p(()=>String(r.query.department||l.department||"").trim()),s=p(()=>String(r.query.ward||l.ward||"").trim()),o=p(()=>String(r.query.wardId||l.wardId||"").trim()),C=p(()=>`Patients Awaiting Admission${s.value?` - ${s.value}`:""}`),M=e=>`
+        <div class="pre-admission-actions">
+            <button
+                class="btn btn-outline-success btn-sm btn-table redirection-btn pre-admission-icon-btn"
+                style="color:rgb(0, 100, 1)"
+                title="Start admission"
+                data-id='${JSON.stringify(e)}'
+            >
+                ${w.redirection}
+            </button>
+            ${I.value!=="disabled"?`
+                <button
+                    type="button"
+                    class="btn btn-outline-success btn-sm btn-table assign-bed-btn pre-admission-icon-btn"
+                    title="Assign bed"
+                    aria-label="Assign bed"
+                    data-id='${JSON.stringify(e)}'
+                >
+                    <img src="${Q}" alt="" />
+                </button>
+            `:""}
+            <button
+                class="btn btn-outline-danger btn-sm btn-table cpr-btn pre-admission-icon-btn"
+                style="color:#B42318"
+                title="Start CPR"
+                data-id='${JSON.stringify(e)}'
+            >
+                ${w.cpr}
+            </button>
+            <button class="btn btn-outline-secondary btn-sm btn-table dispose-btn" title="Dispose" data-id='${JSON.stringify(e)}'>
+                Dispose
+            </button>
+        </div>
+    `,n=(e,...t)=>{for(const a of t){const i=e?.[a];if(i!=null&&i!=="")return i}return""},R=e=>{f.value=e.map((t,a)=>{const i=n(t,"identifier","ID","npid");return[n(t,"visit_number","visitNumber","visit_id")||`${a+1}`,n(t,"given_name","first_name")||t?.patient?.personInformation?.given_name||"",n(t,"family_name","last_name")||t?.patient?.personInformation?.family_name||"",i,n(t,"gender")||t?.patient?.personInformation?.gender||"",S.toStandardHisTimeFormat(n(t,"arrival_time","created_at","date_created")),S.waitingTime(n(t,"arrival_time","created_at","date_created")),s.value||n(t,"ward_name","ward")||"",M({identifier:i,ID:i,patient_id:n(t,"patient_id","person_id"),visitNumber:n(t,"visit_number","visitNumber","visit_id")||`${a+1}`})]})},g=async()=>{if(await ot(),!o.value){f.value=[],d("Ward context not found. Open this page from the IPD ward dashboard.");return}const e=await et.getPatientList("PRE_ADMISSION",o.value,A.IPD_PROGRAM);R(e||[])},O=async e=>{try{const t=await mt(e,!0),a=new Set(ut(e,t));return pt(e,t)&&a.delete("Investigations"),a.has("Presenting Complaints")&&(await lt.todaysComplaintObs()).length&&a.delete("Presenting Complaints"),a.size>0}catch(t){return console.error("Failed to check the Medical Inpatient sheet:",t),!0}},T=async e=>(await nt.getObsByEncounterIdAndDate(st.MEDICAL_IN_PATIENT,void 0,A.IPD_PROGRAM)).some(i=>!i?.voided&&String(i?.concept_name||"").trim().toLowerCase()==="summary")&&!await O(e),B=async(e,t)=>{const a=Number(e?.patientID||e?.patient_id||t?.patient_id||t?.patientId);if(!Number.isFinite(a)||a<=0)return null;try{return(await rt.getPatientActiveAllocations(a)).some(m=>m?.bed_id)}catch(i){return console.error("Failed to check active bed assignment:",i),null}},$=()=>{c.push({path:"/ipd/assign-bed",query:{department:v.value,ward:s.value,...r.query.departmentId?{departmentId:r.query.departmentId}:{},...o.value?{wardId:o.value}:{}}})},k=async e=>{const t=await ct(o.value,s.value);if(t.proceed)try{await dt({wardId:o.value,wardName:s.value,departmentId:String(r.query.departmentId||l.departmentId||"")||null,departmentName:v.value,patient:e,patientId:e?.patientID||e?.patient_id,sectionName:t.sectionName,sectionId:t.sectionId}),X(`Admitted to ${s.value||"the ward"}.`),await g()}catch(a){console.error("Failed to admit the patient:",a),d("Could not admit this patient. Please try again.")}};let y=!1;const h=async(e,t=!1)=>{if(!y&&!(t&&(!o.value||I.value==="disabled"))){y=!0;try{const a=await b.setPatientRecord(e);if(!a?.ID&&!a?.patientID){d("Could not load this patient's record. Please try again.");return}const i=!t&&await T(a);if(I.value==="disabled"){if(i){await k(a);return}c.push({path:"/aetc/template-forms/medical-admission"});return}if(t||i){const m=await B(a,e);if(m===!1){$();return}if(t){d(m?"The patient already has an assigned bed.":"Could not verify the patient's bed assignment. Please try again.");return}}c.push({path:"/aetc/template-forms/medical-admission"})}catch(a){console.error("Failed to check admission eligibility:",a),d("Could not verify the patient's admission details. Please try again.")}finally{y=!1}}},q={"redirection-btn":e=>h(e),"assign-bed-btn":e=>h(e,!0),"cpr-btn":async e=>{const t=await b.setPatientRecord(e);if(!t?.ID&&!t?.patientID){d("Could not load this patient's record. Please try again.");return}await tt(at,{class:"cpr-modal"})},"dispose-btn":async e=>{const t=await b.setPatientRecord(e);if(!t?.ID&&!t?.patientID){d("Could not load this patient's record. Please try again.");return}c.push("/ipd/disposition")}},W=()=>{c.push({path:"/home",query:{department:v.value,ward:s.value}})};return V(g),G(()=>r.query.refresh,e=>{e&&g()}),(e,t)=>(H(),J(P(z),null,{default:_(()=>[u(Y),u(P(j),{fullscreen:!0},{default:_(()=>[u(Z,{title:C.value,onBack:W},null,8,["title"]),u(U,{headers:N,data:f.value,options:D,actionHandlers:q},null,8,["data"])]),_:1})]),_:1}))}}),qt=bt(ft,[["__scopeId","data-v-6b6f0f6e"]]);export{qt as default};
