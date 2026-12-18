@@ -1,1 +1,0 @@
-import{Q as a,o as e,j as o,s as t,q as s,R as r,am as n}from"../index-BOtqC9rA.js";import{L as _}from"./LandingPage-DHHyYuaM.js";import{_ as c}from"./_plugin-vue_export-helper-DlAUqK2U.js";const f=a({__name:"NeonatalDashboard",setup(p){return(m,d)=>(e(),o(r(n),{fullscreen:!0},{default:t(()=>[s(_)]),_:1}))}}),h=c(f,[["__scopeId","data-v-050fef7a"]]);export{h as default};
